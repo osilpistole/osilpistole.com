@@ -8,6 +8,7 @@ export const maxDuration = 15
 const RESEND_API_URL = 'https://api.resend.com/emails'
 const FROM = 'Osil Pistole <osil@osilpistole.com>'
 const OSIL_INBOX = 'osil@osilpistole.com'
+const KICKOFF_URL = 'https://calendly.com/osilpistolecoaching/sessions'
 
 // Longest answer accepted per field, so one paste can't flood the inbox.
 const MAX_LEN = 4000
@@ -28,7 +29,6 @@ const FIELDS = [
   'writing_samples',
   'never_do',
   'timing',
-  'kickoff_times',
   'anything_else',
 ]
 
@@ -214,7 +214,6 @@ function buildOsilEmailHtml(form, packageLabel, submittedAt) {
 
   <h2>Timing</h2>
   ${row('Setup timing', TIMING[form.timing] || '')}
-  ${row('Times for the 30-minute Zoom kickoff', form.kickoff_times)}
   ${row('Anything else', form.anything_else)}
 
   <div class="footer">
@@ -252,11 +251,13 @@ function buildClientConfirmationHtml(form) {
 
   <p>Here is what happens next.</p>
   <ol>
-    <li>Within one business day, I'll email you to set up our 30-minute Zoom kickoff.</li>
+    <li>Book your 1-hour Zoom kickoff with the link below.</li>
     <li>On that call, we pick the tasks that will save you the most time. I'll confirm in writing what each one will do.</li>
     <li>${build}</li>
     <li>${install}</li>
   </ol>
+
+  <p style="margin: 4px 0 22px;"><a href="${KICKOFF_URL}" style="display: inline-block; background: #2C2C2A; color: #F7F4EE; padding: 12px 24px; border-radius: 999px; font-weight: 700; text-decoration: none;">Book your kickoff</a></p>
 
   <p>Have a past quote, template or post you'd like me to work from? Reply to this email and attach it.</p>
 

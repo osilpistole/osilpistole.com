@@ -57,6 +57,9 @@ button.send[disabled]{opacity:.6;cursor:wait}
 .done h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,4.5vw,38px);line-height:1.15}
 .done p{margin:0;font-size:18px;line-height:1.55}
 .done:focus{outline:none}
+.done a.book{display:inline-block;margin:6px 0;background:var(--ink);color:var(--parchment);padding:16px 30px;border-radius:999px;font-size:18px;font-weight:700;text-decoration:none}
+.done a.book:hover{background:#000000;color:#FFFFFF}
+.done a.book:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:40px 0 32px;font-size:14px;color:var(--muted)}
 footer a{color:var(--muted)}
 [hidden]{display:none!important}
@@ -77,7 +80,7 @@ footer a{color:var(--muted)}
 <p class="lede">Thank you for trusting me with this. Your answers shape everything I build for you. It takes about 10 minutes.</p>
 <ol class="steps" aria-label="What happens next">
 <li class="now">1. This form</li>
-<li>2. A 30-minute Zoom kickoff</li>
+<li>2. Book a 1-hour Zoom kickoff</li>
 <li>3. I build and test</li>
 <li>4. We install it together</li>
 </ol>
@@ -186,11 +189,6 @@ footer a{color:var(--muted)}
 </div>
 </fieldset>
 <div class="field">
-<label for="kickoff_times">What days and times work for our 30-minute Zoom kickoff?</label>
-<p class="hint" id="kickoff-hint">Include your time zone.</p>
-<input type="text" id="kickoff_times" name="kickoff_times" aria-describedby="kickoff-hint" maxlength="500">
-</div>
-<div class="field">
 <label for="anything_else">Anything else I should know?</label>
 <textarea id="anything_else" name="anything_else" maxlength="4000"></textarea>
 </div>
@@ -211,8 +209,9 @@ footer a{color:var(--muted)}
 
 <section class="done" id="done" tabindex="-1" hidden>
 <h2 id="done-title">Thank you.</h2>
-<p>I got your answers. Within one business day, I'll email you to set up our 30-minute Zoom kickoff.</p>
-<p>A confirmation is on its way to <strong id="done-email"></strong>. If you don't see it, check your spam folder.</p>
+<p>I got your answers. Next, book your 1-hour Zoom kickoff. That's where we pick the tasks that will save you the most time.</p>
+<p><a class="book" href="https://calendly.com/osilpistolecoaching/sessions" target="_blank" rel="noopener">Book your kickoff</a></p>
+<p>A confirmation with this link is on its way to <strong id="done-email"></strong>. If you don't see it, check your spam folder.</p>
 <p><a href="/">Back to osilpistole.com</a></p>
 </section>
 </main>
