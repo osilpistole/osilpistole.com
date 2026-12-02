@@ -1,31 +1,15 @@
 // api/niche-finder-submit.js
 //
 // Vercel serverless function for the /niche-finder sign-up page.
-//   1. Emails the Kingdom Niche Finder guide (PDF link) via Resend.
+//   1. Emails the Kingdom Niche Finder guide via Resend (branded template in _niche-finder-email.js).
 //   2. Adds the lead to Kit when KIT_FORM_ID_NicheFinder is set,
 //      plus the KIT_TAG_ID_Niche_Finder tag when that is set.
 //   3. Until Kit is set up, emails Osil each signup so no lead is lost.
 
-const SITE = 'https://osilpistole.com'
-const GUIDE_URL = `${SITE}/downloads/kingdom-niche-finder.pdf`
+import { guideEmailHtml, escapeHtml } from './_niche-finder-email.js'
+
 const FROM = 'Osil Pistole <osil@osilpistole.com>'
 const OWNER = 'osil@osilpistole.com'
-
-const escapeHtml = (s = '') =>
-  String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-
-function guideEmailHtml(name) {
-  const heading = name ? `${escapeHtml(name)}, your guide is here.` : 'Your guide is here.'
-  return `<!doctype html><html><body style="font-family:Georgia,serif;color:#2c2c2a;max-width:600px;margin:0 auto;padding:24px;line-height:1.6;">
-    <p style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#a37e00;margin:0 0 8px;">The Kingdom Niche Finder</p>
-    <h1 style="font-family:Sora,sans-serif;font-size:28px;line-height:1.2;margin:0 0 16px;">${heading}</h1>
-    <p>Hear it first, then test it, then build it. These five steps take you from what God placed in you to one clear sentence you can act on this month.</p>
-    <p style="margin:28px 0;"><a href="${GUIDE_URL}" style="display:inline-block;background:#F5C842;color:#2c2c2a;font-family:Sora,sans-serif;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px;">Download the guide (PDF) &rarr;</a></p>
-    <p>Start with the listening questions on page one. Give them 20 quiet minutes before you open YouTube.</p>
-    <p>When you have your niche statement, reply to this email and send it to me. I would love to hear what God put in you.</p>
-    <p style="margin-top:28px;">&mdash; Osil</p>
-  </body></html>`
-}
 
 async function sendEmail({ to, subject, html }) {
   if (!process.env.RESEND_API_KEY) throw new Error('Missing RESEND_API_KEY')
@@ -78,7 +62,7 @@ export default async function handler(req, res) {
   // Each step is best-effort: a failure is logged and does not block the others.
   let emailed = false
   try {
-    await sendEmail({ to: cleanEmail, subject: 'Your Kingdom Niche Finder guide', html: guideEmailHtml(cleanName) })
+    await sendEmail({ to: cleanEmail, subject: 'Your Kingdom Niche Finder guide is here', html: guideEmailHtml(cleanName) })
     emailed = true
   } catch (err) {
     console.error('niche-finder-submit Resend error:', err.message)
