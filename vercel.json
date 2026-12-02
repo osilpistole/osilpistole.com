@@ -4,6 +4,10 @@
       "handle": "filesystem"
     },
     {
+      "src": "/ai-setup/start/?",
+      "dest": "/ai-setup-start.html"
+    },
+    {
       "src": "/ai-setup/?",
       "dest": "/ai-setup.html"
     },
