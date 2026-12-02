@@ -1,12 +1,11 @@
 // api/_niche-finder-email.js
 //
 // Branded email that delivers the Kingdom Niche Finder guide.
-// Bright, sunny version: cream and sunshine hero, gold / lavender / green accents.
+// Bright version: sunshine-gradient hero with gold, lavender and green accents.
 // Table layout with inline styles so it holds up in Gmail, Apple Mail and Outlook.
 // The leading underscore keeps Vercel from serving this file as its own route.
 
 export const GUIDE_URL = 'https://osilpistole.com/downloads/kingdom-niche-finder.pdf'
-export const SUN_IMG = 'https://www.osilpistole.com/email/niche-finder-sun.png'
 
 const INK = '#2C2C2A'
 const SUNRISE = '#F5C842'
@@ -85,8 +84,7 @@ export function guideEmailHtml(name = '') {
 
       <tr><td align="center" style="padding:0 0 18px;font-family:${HEAD};font-size:15px;font-weight:700;color:${INK};">Osil Pistole</td></tr>
 
-      <tr><td align="center" bgcolor="#FFF6D9" class="px" style="background-color:#FFF6D9;background-image:radial-gradient(ellipse 80% 62% at 50% 0%, rgba(255,222,110,0.70) 0%, rgba(255,222,110,0) 72%), radial-gradient(ellipse 60% 50% at 0% 100%, rgba(184,164,216,0.22) 0%, rgba(184,164,216,0) 70%), radial-gradient(ellipse 60% 50% at 100% 100%, rgba(125,190,106,0.16) 0%, rgba(125,190,106,0) 72%), linear-gradient(180deg, #FFF3C9 0%, #FFFBEE 62%, #FFFDF7 100%);border:1px solid #F6E4A8;border-radius:24px;padding:34px 40px 40px;">
-        <img src="${SUN_IMG}" width="104" height="104" alt="" style="display:block;width:104px;height:104px;margin:0 auto 14px;border:0;outline:none;text-decoration:none;">
+      <tr><td align="center" bgcolor="#FFF6D9" class="px" style="background-color:#FFF6D9;background-image:radial-gradient(ellipse 80% 62% at 50% 0%, rgba(255,222,110,0.70) 0%, rgba(255,222,110,0) 72%), radial-gradient(ellipse 60% 50% at 0% 100%, rgba(184,164,216,0.22) 0%, rgba(184,164,216,0) 70%), radial-gradient(ellipse 60% 50% at 100% 100%, rgba(125,190,106,0.16) 0%, rgba(125,190,106,0) 72%), linear-gradient(180deg, #FFF3C9 0%, #FFFBEE 62%, #FFFDF7 100%);border:1px solid #F6E4A8;border-radius:24px;padding:46px 40px 42px;">
         <p class="eyebrow" style="margin:0 0 16px;font-family:${HEAD};font-size:10px;font-weight:700;letter-spacing:0.32em;text-transform:uppercase;color:${WARM_TEXT};">Kingdom Niche Finder · Free guide</p>
         <h1 class="h1" style="margin:0;font-family:${DISPLAY};font-style:italic;font-weight:300;font-size:56px;line-height:1.05;color:${INK};">You heard it.<br><span style="background-image:linear-gradient(180deg, rgba(245,200,66,0) 60%, rgba(245,200,66,0.85) 60%, rgba(245,200,66,0.85) 90%, rgba(245,200,66,0) 90%);padding:0 4px;">Now test it.</span></h1>
         <p style="margin:22px 0 0;font-family:${BODY};font-size:16px;line-height:1.6;color:#4A463D;">${greeting}</p>
