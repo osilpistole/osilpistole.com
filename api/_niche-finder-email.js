@@ -1,16 +1,22 @@
 // api/_niche-finder-email.js
 //
 // Branded email that delivers the Kingdom Niche Finder guide.
+// Bright, sunny version: cream and sunshine hero, gold / lavender / green accents.
 // Table layout with inline styles so it holds up in Gmail, Apple Mail and Outlook.
 // The leading underscore keeps Vercel from serving this file as its own route.
 
 export const GUIDE_URL = 'https://osilpistole.com/downloads/kingdom-niche-finder.pdf'
+export const SUN_IMG = 'https://www.osilpistole.com/email/niche-finder-sun.png'
 
 const INK = '#2C2C2A'
 const SUNRISE = '#F5C842'
 const PARCHMENT = '#FDFAF5'
+const MORNING = '#B8A4D8'
+const MORNING_TINT = '#F5F0FB'
 const GROWTH = '#7DBE6A'
 const GROWTH_TINT = '#EEF6EA'
+const WARM_TEXT = '#7A6524'
+const WARM_MUTED = '#9A8A5A'
 const DISPLAY = "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
 const HEAD = "Sora, 'Helvetica Neue', Arial, sans-serif"
 const BODY = "Inter, 'Helvetica Neue', Arial, sans-serif"
@@ -27,10 +33,10 @@ const STEPS = [
 export const escapeHtml = (s = '') =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 
-function markCell({ fill, border = '', color = INK, size = 13, content }) {
+function markCell({ fill, color = INK, size = 13, content }) {
   return `<td width="46" valign="top" style="padding:0 0 16px;">
               <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-                <td width="30" height="30" align="center" valign="middle" style="width:30px;height:30px;border-radius:17px;background:${fill};${border}font-family:${HEAD};font-size:${size}px;font-weight:700;color:${color};">${content}</td>
+                <td width="30" height="30" align="center" valign="middle" bgcolor="${fill}" style="width:30px;height:30px;border-radius:15px;background:${fill};font-family:${HEAD};font-size:${size}px;font-weight:700;line-height:30px;color:${color};">${content}</td>
               </tr></table>
             </td>`
 }
@@ -44,15 +50,15 @@ function textCell(title, text) {
 
 function stepRow({ mark, title, text }) {
   const mk = mark === ''
-    ? markCell({ fill: SUNRISE, content: '&nbsp;' })
-    : markCell({ fill: PARCHMENT, border: `border:2px solid ${SUNRISE};`, content: mark })
+    ? markCell({ fill: MORNING, content: '&nbsp;' })
+    : markCell({ fill: SUNRISE, content: mark })
   return `<tr>${mk}${textCell(title, text)}</tr>`
 }
 
 export function guideEmailHtml(name = '') {
   const safe = escapeHtml(String(name).trim())
   const greeting = safe ? `${safe}, your guide is here.` : 'Your guide is here.'
-  const promptRow = `<tr>${markCell({ fill: INK, color: SUNRISE, size: 17, content: '+' })}${textCell('The Kingdom Niche Finder prompt', 'Runs every step for you in Claude or ChatGPT.')}</tr>`
+  const promptRow = `<tr>${markCell({ fill: GROWTH, color: '#ffffff', size: 18, content: '+' })}${textCell('The Kingdom Niche Finder prompt', 'Runs every step for you in Claude or ChatGPT.')}</tr>`
 
   return `<!doctype html>
 <html lang="en">
@@ -79,40 +85,44 @@ export function guideEmailHtml(name = '') {
 
       <tr><td align="center" style="padding:0 0 18px;font-family:${HEAD};font-size:15px;font-weight:700;color:${INK};">Osil Pistole</td></tr>
 
-      <tr><td align="center" bgcolor="${INK}" class="px" style="background-color:${INK};background-image:radial-gradient(120% 80% at 50% 118%, rgba(245,200,66,0.58) 0%, rgba(245,200,66,0.14) 40%, rgba(44,44,42,0) 66%), linear-gradient(180deg, #1c1c1a 0%, #2c2c2a 60%, #3b3424 100%);border-radius:24px;padding:44px 40px 40px;">
-        <div style="width:56px;height:28px;background:${SUNRISE};border-radius:56px 56px 0 0;margin:0 auto 22px;font-size:0;line-height:0;">&nbsp;</div>
-        <p class="eyebrow" style="margin:0 0 16px;font-family:${HEAD};font-size:10px;font-weight:700;letter-spacing:0.32em;text-transform:uppercase;color:#cfcfc9;">Kingdom Niche Finder · Free guide</p>
-        <h1 class="h1" style="margin:0;font-family:${DISPLAY};font-style:italic;font-weight:300;font-size:56px;line-height:1;color:#ffffff;">You heard it.<br><span style="color:${SUNRISE};">Now test it.</span></h1>
-        <p style="margin:22px 0 0;font-family:${BODY};font-size:16px;line-height:1.6;color:#ecebe6;">${greeting}</p>
+      <tr><td align="center" bgcolor="#FFF6D9" class="px" style="background-color:#FFF6D9;background-image:radial-gradient(ellipse 80% 62% at 50% 0%, rgba(255,222,110,0.70) 0%, rgba(255,222,110,0) 72%), radial-gradient(ellipse 60% 50% at 0% 100%, rgba(184,164,216,0.22) 0%, rgba(184,164,216,0) 70%), radial-gradient(ellipse 60% 50% at 100% 100%, rgba(125,190,106,0.16) 0%, rgba(125,190,106,0) 72%), linear-gradient(180deg, #FFF3C9 0%, #FFFBEE 62%, #FFFDF7 100%);border:1px solid #F6E4A8;border-radius:24px;padding:34px 40px 40px;">
+        <img src="${SUN_IMG}" width="104" height="104" alt="" style="display:block;width:104px;height:104px;margin:0 auto 14px;border:0;outline:none;text-decoration:none;">
+        <p class="eyebrow" style="margin:0 0 16px;font-family:${HEAD};font-size:10px;font-weight:700;letter-spacing:0.32em;text-transform:uppercase;color:${WARM_TEXT};">Kingdom Niche Finder · Free guide</p>
+        <h1 class="h1" style="margin:0;font-family:${DISPLAY};font-style:italic;font-weight:300;font-size:56px;line-height:1.05;color:${INK};">You heard it.<br><span style="background-image:linear-gradient(180deg, rgba(245,200,66,0) 60%, rgba(245,200,66,0.85) 60%, rgba(245,200,66,0.85) 90%, rgba(245,200,66,0) 90%);padding:0 4px;">Now test it.</span></h1>
+        <p style="margin:22px 0 0;font-family:${BODY};font-size:16px;line-height:1.6;color:#4A463D;">${greeting}</p>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:26px auto 0;"><tr>
-          <td align="center" bgcolor="${SUNRISE}" style="border-radius:999px;background:${SUNRISE};">
+          <td align="center" bgcolor="${SUNRISE}" style="border-radius:999px;background:${SUNRISE};border:1px solid #E8B923;">
             <a href="${GUIDE_URL}" style="display:inline-block;padding:15px 30px;font-family:${HEAD};font-size:15px;font-weight:700;color:${INK};text-decoration:none;border-radius:999px;">Download your guide &rarr;</a>
           </td>
         </tr></table>
-        <p style="margin:18px 0 0;font-family:${HEAD};font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:#a9a8a1;">5 steps · 1 prompt · PDF</p>
+        <p style="margin:18px 0 0;font-family:${HEAD};font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:${WARM_MUTED};">5 steps · 1 prompt · PDF</p>
       </td></tr>
 
       <tr><td style="height:18px;line-height:18px;font-size:0;">&nbsp;</td></tr>
 
-      <tr><td class="px" bgcolor="#ffffff" style="background:#ffffff;border:1px solid #ece9e1;border-radius:20px;padding:30px 34px 14px;">
-        <p style="margin:0 0 20px;font-family:${HEAD};font-size:10px;font-weight:700;letter-spacing:0.32em;text-transform:uppercase;color:#8a8a84;"><span style="display:inline-block;width:6px;height:6px;border-radius:3px;background:${GROWTH};vertical-align:middle;margin-right:8px;"></span>What is inside</p>
+      <tr><td class="px" bgcolor="#ffffff" style="background:#ffffff;border:1px solid #F3E6BC;border-radius:20px;padding:30px 34px 14px;">
+        <p style="margin:0 0 20px;font-family:${HEAD};font-size:10px;font-weight:700;letter-spacing:0.32em;text-transform:uppercase;color:${WARM_MUTED};"><span style="display:inline-block;width:6px;height:6px;border-radius:3px;background:${SUNRISE};vertical-align:middle;margin-right:8px;"></span>What is inside</p>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
           ${STEPS.map(stepRow).join('\n          ')}
           ${promptRow}
         </table>
       </td></tr>
 
-      <tr><td class="px" style="padding:26px 34px 22px;font-family:${BODY};font-size:15px;line-height:1.7;color:${INK};">
+      <tr><td style="height:18px;line-height:18px;font-size:0;">&nbsp;</td></tr>
+
+      <tr><td class="px" bgcolor="${MORNING_TINT}" style="background:${MORNING_TINT};border:1px solid #E4DAF3;border-radius:20px;padding:22px 30px;font-family:${BODY};font-size:15px;line-height:1.7;color:${INK};">
         <strong style="font-family:${HEAD};">Start here.</strong> Give the three listening questions on page one 20 quiet minutes before you open YouTube.
       </td></tr>
 
-      <tr><td class="px" bgcolor="${GROWTH_TINT}" style="background:${GROWTH_TINT};border:1px solid #cfe5c6;border-radius:20px;padding:24px 30px;font-family:${BODY};font-size:15px;line-height:1.7;color:${INK};">
+      <tr><td style="height:14px;line-height:14px;font-size:0;">&nbsp;</td></tr>
+
+      <tr><td class="px" bgcolor="${GROWTH_TINT}" style="background:${GROWTH_TINT};border:1px solid #cfe5c6;border-radius:20px;padding:22px 30px;font-family:${BODY};font-size:15px;line-height:1.7;color:${INK};">
         When you have your niche statement, hit reply and send it to me. I would love to hear what God put in you.
       </td></tr>
 
       <tr><td align="center" style="padding:32px 20px 4px;">
         <p style="margin:0;font-family:${DISPLAY};font-style:italic;font-weight:400;font-size:38px;line-height:1;color:${INK};">Osil</p>
-        <div style="width:36px;height:3px;background:${SUNRISE};border-radius:2px;margin:12px auto 10px;font-size:0;line-height:0;">&nbsp;</div>
+        <div style="width:54px;height:4px;background:${SUNRISE};background-image:linear-gradient(90deg, ${SUNRISE}, ${MORNING}, ${GROWTH});border-radius:2px;margin:12px auto 10px;font-size:0;line-height:0;">&nbsp;</div>
         <p style="margin:0;font-family:${HEAD};font-size:10px;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:#8a8a84;">Speaker · Consultant · Mentor</p>
       </td></tr>
 
