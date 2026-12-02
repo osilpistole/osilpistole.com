@@ -5,6 +5,15 @@ const HERO_IMG = 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w
 
 const QUIZZES = [
   {
+    slug: 'niche-finder',
+    title: 'The Kingdom Niche Finder',
+    eyebrow: 'Free guide · 5 steps + 1 prompt',
+    tagline: 'Hear what God put in you, test it against real demand, and name your niche in one sentence. Includes a prompt that walks you through every step in Claude or ChatGPT.',
+    href: '/niche-finder',
+    cta: 'Get the Guide',
+    isNew: true,
+  },
+  {
     slug: 'calling',
     title: 'The Calling Quiz',
     eyebrow: '10 minutes · AI conversation',

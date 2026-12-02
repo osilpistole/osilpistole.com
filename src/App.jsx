@@ -32,6 +32,7 @@ import PrivacyPage from './pages/PrivacyPage'
 import CallingPage from './pages/CallingPage'
 import CallingQuiz from './components/CallingQuiz'
 import FreePage from './pages/FreePage'
+import NicheFinderPage from './pages/NicheFinderPage'
 import ContentPlanPage from './pages/ContentPlanPage'
 import ContentPlanQuiz from './components/ContentPlanQuiz'
 import BuildPage from './pages/BuildPage'
@@ -70,6 +71,7 @@ function SiteLayout() {
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/calling" element={<CallingPage />} />
           <Route path="/free" element={<FreePage />} />
+          <Route path="/niche-finder" element={<NicheFinderPage />} />
           <Route path="/30-days-done" element={<ContentPlanPage />} />
           <Route path="/build" element={<BuildPage />} />
           <Route path="/thank-you" element={<ThankYouPage />} />
